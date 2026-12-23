@@ -25,15 +25,16 @@ export function moduleList({
   recursive = false,
 }: ModuleListOptions): PluginOption {
   const resolvedRootPath = resolve(rootPath);
+  const resolvedOutputPath = resolve(outputPath);
   const normalizedMode = normalizeMode(mode);
   return {
     async config() {
       await writeModuleList(
-        rootPath,
+        resolvedRootPath,
         includeExtensions,
         include,
         exclude,
-        outputPath,
+        resolvedOutputPath,
         formatOptions,
         normalizedMode,
         recursive,
@@ -42,11 +43,11 @@ export function moduleList({
     },
     async configureServer(server) {
       await writeModuleList(
-        rootPath,
+        resolvedRootPath,
         includeExtensions,
         include,
         exclude,
-        outputPath,
+        resolvedOutputPath,
         formatOptions,
         normalizedMode,
         recursive,
@@ -61,17 +62,17 @@ export function moduleList({
         }
         const resolvedFilePath = resolve(filePath);
         if (
-          resolvedFilePath === outputPath ||
+          resolvedFilePath === resolvedOutputPath ||
           !resolvedFilePath.startsWith(resolvedRootPath)
         ) {
           return;
         }
         await writeModuleList(
-          rootPath,
+          resolvedRootPath,
           includeExtensions,
           include,
           exclude,
-          outputPath,
+          resolvedOutputPath,
           formatOptions,
           normalizedMode,
           recursive,
